@@ -18,8 +18,8 @@ public:
 
     child(int a, string b) { value = a; id = b; dad = nullptr; } // 故意讓 dad 為 null
     void printinfo() { 
-        cout << dad->value << " "; 
-        cout << dad->id << endl;
+            cout << dad->value << " "; 
+            cout << dad->id << endl;
     }
 };
 
@@ -27,7 +27,7 @@ void stage1() {
     cout << "\n[Stage 1] 測試 child 類別..." << endl;
     child* y = new child(60, "root");
     child* x = new child(50, "child");
-    
+    x->dad =y;
     x->printinfo(); 
     
     cout << "[Stage 1] 通過！指標問題已修復。" << endl;
@@ -54,7 +54,7 @@ public:
 
 void stage2() {
     cout << "\n[Stage 2] 測試 person 類別..." << endl;
-    char* bad_ptr = nullptr;
+    char* bad_ptr = "NYCU";
     person p(bad_ptr, 20); 
     
     cout << "[Stage 2] 通過！字串記憶體處理正確。" << endl;
@@ -69,7 +69,7 @@ void stage2() {
 int summation(int array[]) {
     int result = 0;
 
-    for (unsigned int i = size; i >= 0; --i) {
+    for (int i = size-1; i >= 0; i--) {
         result += array[i];
     }
     return result;
@@ -78,7 +78,7 @@ int summation(int array[]) {
 void stage3() {
     cout << "\n[Stage 3] 測試 summation 陣列計算..." << endl;
     int array[size];
-    for (unsigned int i = 0; i < size; ++i) {
+    for (int i = 0; i < size; i++) {
         array[i] = rand() % 10 + 1;
     }
     
